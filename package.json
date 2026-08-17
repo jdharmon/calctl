@@ -1,0 +1,17 @@
+{
+  "name": "calctl",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "version:sync": "scripts/generate-version.sh",
+    "calctl": "pnpm -s version:sync && swift package clean && swift run calctl",
+    "start": "pnpm -s calctl",
+    "format": "swift format --in-place --recursive Sources Tests",
+    "lint": "swift format lint --recursive Sources Tests && swiftlint --strict && shellcheck -x scripts/*.sh",
+    "test": "pnpm -s version:sync && swift test --enable-code-coverage",
+    "coverage": "scripts/check-coverage.sh",
+    "check": "pnpm -s lint && pnpm -s test && pnpm -s coverage",
+    "clean": "swift package clean",
+    "build": "pnpm -s version:sync && mkdir -p bin && swift build -c release --product calctl && cp .build/release/calctl bin/calctl && codesign --force --sign - --identifier com.jdharmon.calctl bin/calctl"
+  }
+}

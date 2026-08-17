@@ -1,0 +1,15 @@
+{
+  "originHash" : "7e5d7006376fc4ef11b76138281ec933ea2ea72cbe16c049ea26a0cc1427ac30",
+  "pins" : [
+    {
+      "identity" : "commander",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/steipete/Commander.git",
+      "state" : {
+        "revision" : "bd219c4ee9032fee3e009856f81fcc6ec09a85f4",
+        "version" : "0.2.4"
+      }
+    }
+  ],
+  "version" : 3
+}
