@@ -16,6 +16,26 @@ make build
 # binary at ./bin/calctl
 ```
 
+Copy `./bin/calctl` somewhere on your `PATH`:
+
+```bash
+cp bin/calctl /usr/local/bin/calctl
+```
+
+### As an agent skill
+
+The repo root ships a [`SKILL.md`](SKILL.md) that teaches an agent how to drive `calctl` — the command model, date rules, recurrence spans, and the permission checks to run first. Install it globally with the openclaw CLI, pointing at your checkout:
+
+```bash
+openclaw skills install --global --as apple-calendar ~/src/calctl
+```
+
+The skill invokes `calctl` directly, so install the binary on your `PATH` first. Confirm both pieces are in place with:
+
+```bash
+calctl status
+```
+
 ## Requirements
 
 - macOS 14+ (Sonoma or later)

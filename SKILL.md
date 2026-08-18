@@ -1,6 +1,7 @@
 ---
 name: apple-calendar
 description: "Use calctl to inspect and manage Apple Calendar on macOS 14+, including show/calendars/add/edit/delete/status/authorize workflows, start and end times, all-day events, alarms, recurrence, attendees, and ICS export."
+homepage: https://github.com/jdharmon/calctl
 ---
 
 # Apple Calendar

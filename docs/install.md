@@ -12,7 +12,7 @@ description: "Build and install calctl on macOS."
 ## From source
 
 ```bash
-git clone <your-remote> calctl
+git clone https://github.com/jdharmon/calctl.git
 cd calctl
 make build
 ```
@@ -33,6 +33,20 @@ calctl status
 ```
 
 If `status` reports anything other than `Full access`, see [Permissions](permissions.md).
+
+## Install as an agent skill
+
+The repo root ships a `SKILL.md` describing the command model, date rules, recurrence spans, and permission checks an agent should follow. Install it globally with the openclaw CLI, pointing at your checkout:
+
+```bash
+openclaw skills install --global --as apple-calendar ~/src/calctl
+```
+
+The skill shells out to `calctl`, so put the binary on your `PATH` before installing it. Then confirm both halves work:
+
+```bash
+calctl status
+```
 
 ## Shell completion
 
